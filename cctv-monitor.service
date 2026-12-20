@@ -1,0 +1,19 @@
+[Unit]
+Description=Five-camera HDMI monitor
+After=network.target systemd-user-sessions.service displaycameras.service display-manager.service
+Conflicts=getty@tty8.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/cctv-monitor/current
+RuntimeDirectory=cctv-monitor
+ExecStart=/bin/sh /opt/cctv-monitor/current/start.sh
+Restart=always
+RestartSec=5
+TimeoutStopSec=15
+KillMode=control-group
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target
